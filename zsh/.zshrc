@@ -1,8 +1,15 @@
 # ENVIRONMENT VARIABLES
 export EDITOR='nvim'
 export VISUAL='nvim'
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always {}' --bind 'ctrl-/:change-preview-window(down|hidden|)'"
+export SPICETIFY_INSTALL="$HOME/.spicetify"
+export PATH="$SPICETIFY_INSTALL:$PATH"
 
-# HISTORY AND KEYBINDINGS
+# Added by Antigravity CLI installer
+export PATH="/home/shaozaki/.local/bin:$PATH"
+
+# HISTORY
 HISTFILE=~/.histfile
 HISTSIZE=1000
 SAVEHIST=1000
@@ -10,15 +17,14 @@ HISTDUP=erase
 setopt appendhistory sharehistory
 setopt hist_ignore_space hist_ignore_dups hist_ignore_all_dups hist_save_no_dups
 
-bindkey -e
-bindkey '^p' history-search-backward
-bindkey '^n' history-search-forward
-
 # ALIASES & COMPLETION STYLING
 alias ls='ls --color'
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
+zstyle ':completion:*:*:cd:*:*' fzf-preview 'ls -1 -a --color=always $realpath'
+zstyle ':completion:*:*:*:*:*' fzf-preview 'bat -n --color=always $realpath'
+zstyle ':completion:*:*:z:*' fzf-preview 'ls -1 -a --color=always $realpath'
 
 # ZINIT CORE
 ZINIT_HOME="$HOME/.local/share/zinit/zinit.git"
@@ -35,54 +41,56 @@ autoload -Uz _zinit
 
 # ZINIT ANNEXES
 zinit light-mode for \
-    zdharma-continuum/zinit-annex-as-monitor \
-    zdharma-continuum/zinit-annex-bin-gem-node \
-    zdharma-continuum/zinit-annex-patch-dl \
     zdharma-continuum/zinit-annex-rust
 
-# PLUGINS
-zinit light zsh-users/zsh-syntax-highlighting
-zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
+# VI MODE (dimuat sebelum plugin ZLE lain; keybind ^p/^n & fzf dipasang di zvm_after_init)
+function zvm_after_init() {
+    bindkey '^p' history-search-backward
+    bindkey '^n' history-search-forward
+    source <(fzf --zsh)
+}
+zinit light-mode for \
+    jeffreytse/zsh-vi-mode
 
-# COMPINIT (Dimuat sekali setelah plugin selesai)
-autoload -Uz compinit
-compinit
-
-# FZF AND FZF-TAB
-export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
-export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always {}' --bind 'ctrl-/:change-preview-window(down|hidden|)'"
-source <(fzf --zsh)
-zinit light aloxaf/fzf-tab
-zstyle ':completion:*:*:cd:*:*' fzf-preview 'ls -1 -a --color=always $realpath'
-zstyle ':completion:*:*:*:*:*' fzf-preview 'bat -n --color=always $realpath'
-
-# ZOXIDE
-eval "$(zoxide init zsh)"
-zstyle ':completion:*:*:z:*' fzf-preview 'ls -1 -a --color=always $realpath'
-
-# OH-MY-ZSH SNIPPETS
-zinit snippet OMZP::git
-zinit snippet OMZP::sudo
-zinit snippet OMZP::archlinux
-zinit snippet OMZP::command-not-found
-zinit snippet OMZ::plugins/common-aliases/common-aliases.plugin.zsh
-zinit light jeffreytse/zsh-vi-mode
-zinit light hlissner/zsh-autopair
-zinit cdreplay -q
-
-# PROMPT THEME
+# PROMPT THEME & ZOXIDE
 eval "$(oh-my-posh init zsh --config ~/.config/omp/theme.json)"
-export SPICETIFY_INSTALL="$HOME/.spicetify"
-export PATH="$SPICETIFY_INSTALL:$PATH"
+eval "$(zoxide init zsh)"
 
+# TURBO PLUGINS & SNIPPETS (wait lucid)
+# 1. Completions & OMZ snippets
+zinit wait"0a" lucid light-mode for \
+    blockf atpull'zinit creinstall -q .' \
+        zsh-users/zsh-completions \
+    OMZP::git \
+    OMZP::sudo \
+    OMZP::archlinux \
+    OMZP::command-not-found \
+    OMZ::plugins/common-aliases/common-aliases.plugin.zsh
 
+# 2. Compinit (cache -C jika .zcompdump < 24 jam) + fzf-tab + autopair + dart completion
+function _zinit_compinit() {
+    zmodload zsh/datetime 2>/dev/null
+    zmodload -F zsh/stat b:zstat 2>/dev/null
+    local dump="${ZDOTDIR:-$HOME}/.zcompdump"
+    local mtime=0
+    [[ -f "$dump" ]] && zstat -A mtime +mtime "$dump" 2>/dev/null
+    if [[ -f "$dump" ]] && (( EPOCHSECONDS - mtime < 86400 )); then
+        ZINIT[COMPINIT_OPTS]="-C"
+    else
+        ZINIT[COMPINIT_OPTS]=""
+    fi
+    zicompinit
+    zicdreplay
+}
 
-## [Completion]
-## Completion scripts setup. Remove the following line to uninstall
-[[ -f /home/shaozaki/.dart-cli-completion/zsh-config.zsh ]] && . /home/shaozaki/.dart-cli-completion/zsh-config.zsh || true
-## [/Completion]
+zinit wait"0b" lucid light-mode for \
+    atinit"_zinit_compinit" \
+    atload"[[ -f /home/shaozaki/.dart-cli-completion/zsh-config.zsh ]] && . /home/shaozaki/.dart-cli-completion/zsh-config.zsh || true" \
+        aloxaf/fzf-tab \
+        hlissner/zsh-autopair
 
-
-# Added by Antigravity CLI installer
-export PATH="/home/shaozaki/.local/bin:$PATH"
+# 3. Autosuggestions & Syntax Highlighting (dimuat paling akhir)
+zinit wait"0c" lucid light-mode for \
+    atload"_zsh_autosuggest_start" \
+        zsh-users/zsh-autosuggestions \
+        zsh-users/zsh-syntax-highlighting
