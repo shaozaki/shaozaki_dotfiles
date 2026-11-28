@@ -74,7 +74,7 @@ binds {
     //Application
     Super+T { spawn "kitty"; }
     Super+B { spawn "zen-browser"; }
-    Mod+E {spawn "dolphin";}
+    Mod+E {spawn "nautilus";}
 
     // Floating Windows (Updated)
     Mod+V { toggle-window-floating; }
