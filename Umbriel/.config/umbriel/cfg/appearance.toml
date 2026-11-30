@@ -1,0 +1,79 @@
+# ==============================================================================
+# Tampilan, Warna, dan Efek Visual
+# Referensi Tampilan: https://docs.noctalia.dev/umbriel/appearance/
+# Referensi Efek: https://docs.noctalia.dev/umbriel/effects/
+
+# Pengaturan dasar jendela (sudut membulat menyesuaikan gaya Niri).
+[appearance]
+corner_radius = 15
+
+# Efek blur menggunakan radius yang lebih kecil dari bawaan agar tetap ringan.
+[appearance.blur]
+radius = 3
+
+# ------------------------------------------------------------------------------
+# Title Bar (Opsional)
+# Bilah judul jendela untuk memudahkan geser dan ubah ukuran jendela floating tanpa tombol modifier.
+# [appearance.title_bar]
+# mode = "on"                   # "on" (ikuti aplikasi), "negotiated" (sembunyikan jika aplikasi Wayland tidak mendukung),
+                                # "forced" (selalu tampilkan), atau "off" (selalu sembunyikan). Bisa ditimpa per jendela di rules.toml.
+# height = 28                   # Tinggi title bar dalam piksel
+# font = "sans 10"              # Jenis dan ukuran font judul
+# title_align = "left"          # Posisi teks judul: "left", "center", atau "right"
+# button_position = "right"     # Letak tombol jendela: "right" atau "left"
+# buttons = ["minimize", "maximize", "close"] # Daftar tombol dari arah judul ke luar (hapus jika ingin menyembunyikan tombol tertentu)
+# button_size = -1              # Ukuran tombol dalam piksel (1..height), -1 mengikuti tinggi title bar
+# button_gap = 8                # Jarak antar tombol
+# button_padding = -1           # Jarak tombol dari tepi bar (-1 mengikuti jarak atas/bawah)
+# button_corner_radius = -1     # Lengkungan sudut tombol (-1 mengikuti sudut jendela, 0 untuk kotak)
+# button_glyph = "hover"        # Kapan ikon X/kotak/garis tampil: "always", "hover", atau "never"
+# button_glyph_size = -1        # Ukuran ikon tombol dalam piksel (1..128), -1 setengah ukuran tombol
+# button_glyph_stroke = -1      # Ketebalan garis ikon (0.5..16), -1 seperdua belas ukuran tombol
+# button_background = true      # Tampilkan latar belakang berwarna di belakang ikon tombol
+
+# ------------------------------------------------------------------------------
+# Warna Title Bar & Latar Belakang (Opsional)
+# Warna ikon (glyph) tetap berlaku walaupun button_background = false.
+# [colors.title_bar]
+# close = "#FF6B6BFF"
+# close_glyph = "#141419FF"
+# close_glyph_hover = "#141419FF"
+# maximize = "#7AA3FFFF"
+# maximize_glyph = "#141419FF"
+# maximize_glyph_hover = "#141419FF"
+# minimize = "#FFD166FF"
+# minimize_glyph = "#141419FF"
+# minimize_glyph_hover = "#141419FF"
+
+# Warna latar belakang jika layar kunci (lock screen) membutuhkan waktu muncul.
+# [colors]
+# backdrop = "#000000FF"
+
+# ------------------------------------------------------------------------------
+# Efek Shader (Opsional)
+# Semua efek mati secara default sampai Anda meng-include preset dan memilih namanya di [effects].
+# Contoh preset sudah tersedia di folder `effects/` (atau `/usr/share/umbriel/effects/`).
+#
+# Contoh penggunaan:
+# Tambahkan file efek ke daftar [include] di config.toml (atau di sini), misalnya:
+# - Efek border berdenyut: "effects/border/pulse/effect.toml" lalu set border = "pulse"
+# - Efek jejak kursor: "effects/cursor/trail/effect.toml" lalu set cursor = "trail"
+# - Efek border reaktif audio: "effects/border/audio/effect.toml" lalu set border = "audio"
+#   (Aktifkan provider audio Umbriel di pengaturan Noctalia agar spektrum audio terbaca)
+# - Efek layar saat screen share/screenshot: "effects/screen/vignette/effect.toml" lalu set screen_cast = "vignette"
+#   (Tambahkan `in_capture = true` jika ingin efek tersebut terlihat juga oleh penonton screen share)
+#
+# Contoh Pool Efek (untuk berganti-ganti efek border dengan shortcut):
+# [effects.pool.borders]
+# kind = "border"
+# choose = ["pulse"]
+# selection = "unused_first"    # Pilihan: "unused_first", "round_robin", atau "random"
+#
+# Lalu pilih di [effects] dengan `border = "borders"`, dan tambahkan di keybinds.toml:
+# "Mod+Shift+E" = "effect-border-cycle borders"
+# "Mod+Ctrl+E" = "effect-border-toggle"
+# "Mod+Alt+E" = "effect-border-reset"
+#
+# [effects]
+# border = "pulse"
+# border_unfocused = true       # Tampilkan efek border di semua jendela, bukan hanya jendela yang sedang fokus

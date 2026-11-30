@@ -1,0 +1,65 @@
+# ==============================================================================
+# Pengaturan Umum, Event, dan Screencast
+# Referensi: https://docs.noctalia.dev/umbriel/configuration/#general
+
+[general]
+# Jalankan aplikasi otomatis saat Umbriel pertama kali dimulai (tidak diulang saat config reload).
+# Noctalia diaktifkan di sini sebagai desktop shell utama. Tambahkan "kitty" jika perlu.
+autostart = ["noctalia"]
+
+# Variabel lingkungan (environment) yang diteruskan ke aplikasi yang dijalankan Umbriel.
+[environment]
+TERMINAL = "kitty"
+QT_QPA_PLATFORM = "wayland;xcb"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+_JAVA_AWT_WM_NONREPARENTING = "1"
+EDITOR = "nvim"
+VISUAL = "nvim"
+
+# Dukungan XWayland aktif secara default. Matikan jika tidak membutuhkan aplikasi X11.
+# xwayland = false
+
+# Buat aplikasi dan game X11 tetap tajam pada layar dengan scaling (membaca resolusi fisik).
+# xwayland_native_resolution = true
+
+# Umbriel meneruskan skala UI dan tema kursor ke X11 melalui XSETTINGS.
+# Matikan jika Anda memakai pengelola sendiri seperti xsettingsd.
+# xwayland_xsettings = false
+
+# Pilih monitor utama untuk game X11 (cek nama monitor lewat `umbriel outputs`).
+# xwayland_primary_output = "DP-1"
+
+# Untuk GPU NVIDIA tanpa explicit sync, secara default Umbriel menunggu render GPU.
+# Matikan workaround ini jika menyebabkan patah-patah (stutter) atau frame drop.
+# nvidia_sync_workaround = false
+
+# Dialog modal akan menempel dan mengikuti jendela induknya.
+# Matikan untuk memperlakukannya seperti jendela biasa.
+# attach_modal_dialogs = false
+
+# ==============================================================================
+# Event Tutup/Buka Layar Laptop (Lid Events)
+# Khusus untuk mode clamshell (tutup laptop tetap menyala dengan monitor eksternal):
+# saat tutup laptop ditutup, layar internal `eDP-1` dimatikan lalu dinyalakan lagi saat dibuka.
+#
+# PENTING:
+# - Jika laptop ditutup TANPA monitor eksternal dan langsung masuk suspend,
+#   `output-disable eDP-1` dapat membuat `eDP-1` gagal dinyalakan kembali saat bangun
+#   (`error: failed to change logical output state: eDP-1`).
+# - Jika tidak memakai mode clamshell, komentari `[events]` ini agar layar dikelola normal oleh suspend/logind.
+#
+# Ganti "eDP-1" dengan nama layar dari perintah `umbriel outputs`.
+# Referensi: https://docs.noctalia.dev/umbriel/configuration/#events
+#
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
+
+# ==============================================================================
+# Screencast (Berbagi Layar)
+# Secara default, mengubah target saat screen share aktif akan meminta konfirmasi.
+# Aktifkan opsi di bawah hanya jika ingin perubahan keybind langsung berlaku tanpa konfirmasi.
+# Referensi: https://docs.noctalia.dev/umbriel/configuration/#screencast
+#
+# [screencast]
+# disable_dynamic_confirmation = true

@@ -1,0 +1,57 @@
+# ==============================================================================
+# Tata Letak Jendela (Layout) dan Scratchpad
+# Referensi: https://docs.noctalia.dev/umbriel/layout/
+
+[layout]
+# Mode tata letak bawaan: "scrolling", "dwindle", "master", atau "stacking".
+ mode = "scrolling"
+
+# Jarak (celah) antar jendela dalam piksel.
+gap = 5
+
+# Pilihan ukuran lebar jendela saat menekan pintasan `Mod+R` / `Mod+Shift+R`.
+extent_presets = [0.333, 0.5, 0.7]
+
+# Perilaku tombol maximize bawaan aplikasi tiling:
+# "column" (mengisi kolom saat ini) atau "edges" (mengisi area layar tanpa celah/border).
+# client_maximize = "column"
+
+[layout.stacking]
+# Matikan zona drop di tepi/sudut layar saat menyeret jendela pada mode stacking.
+# drop_zones = false
+
+[layout.scrolling]
+# Jendela baru di layout scrolling otomatis memakai setengah lebar layar.
+# Tanpa ini, ukuran awal ditentukan oleh masing-masing aplikasi.
+default_extent_fraction = 0.5
+
+# Otomatis memusatkan jendela yang dipilih dari tampilan Overview.
+ center_on_overview_select = true
+
+# ------------------------------------------------------------------------------
+# Grup Tab (Opsional)
+# Tekan Mod+W untuk menggabungkan jendela menjadi tab dalam satu kolom.
+# Mod+Shift+J/K untuk memindahkan jendela masuk atau keluar dari grup tab.
+# [layout.tabs]
+# default_display = "normal"
+# new_tab_position = "after_active"
+# middle_click_closes = true
+#
+# [appearance.tab_bar]
+# style = "titles"              # "indicator" menampilkan garis tipis tanpa judul
+# height = 24
+# gap = -1                      # Jarak bar dengan jendela (-1 mengikuti layout.gap)
+# font = "sans 10"
+# visible = true                # false menyembunyikan semua tab bar (tab tetap berfungsi)
+# hide_when_single = false
+# max_tabs = 6                  # Maksimal tab yang tampil sekaligus sebelum bisa di-scroll
+# overflow = "scroll"           # "scroll" atau "shrink" (mengecilkan tab agar muat semua)
+
+# ------------------------------------------------------------------------------
+# Named Scratchpad (Opsional)
+# Scratchpad bernama dapat langsung membuka aplikasi ketika dipanggil dalam keadaan kosong.
+# [[scratchpad]]
+# name = "music"
+# spawn_when_empty = "spotify"
+# hide_when_empty = true        # Tutup scratchpad saat jendela terakhir ditutup agar toggle berikutnya membuka ulang
+# proportional_size = true      # Pertahankan proporsi ukuran jendela saat pindah antar monitor

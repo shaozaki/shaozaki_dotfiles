@@ -1,0 +1,27 @@
+# ==============================================================================
+# Pengaturan Monitor / Output
+# Pengaturan monitor berbeda di tiap perangkat.
+# Jalankan perintah `umbriel outputs` untuk melihat nama port dan resolusi yang tersedia.
+# Referensi: https://docs.noctalia.dev/umbriel/outputs/
+
+[output.eDP-1]
+scale = 1.0
+vrr = "fullscreen"                # Variable Refresh Rate aktif saat fullscreen ("disabled", "always", "fullscreen")
+
+[output.HDMI-A-1]
+scale = 1.0
+vrr = "fullscreen"
+
+[output.HDMI-A-2]
+scale = 1.0
+vrr = "fullscreen"
+
+# [output.DP-1]
+# mode = "2560x1440@144"          # Resolusi dan refresh rate
+# position = [0, 0]               # Posisi koordinat layar (berguna untuk multi-monitor)
+# scale = 1.25                    # Skala tampilan (HiDPI)
+# vrr = "fullscreen"              # Variable Refresh Rate (FreeSync/G-Sync), misal: "on", "off", "fullscreen"
+# hdr = "auto"                    # Dukungan HDR
+# sdr_transfer = "gamma22"        # Kurva SDR di mode HDR ("gamma22" atau "srgb")
+# color_profile = "edid"          # Profil warna: "edid" atau path ke file ICC
+# sdr_gamut = "srgb"              # Pemetaan warna SDR: "srgb" atau "native" (tanpa pemetaan)

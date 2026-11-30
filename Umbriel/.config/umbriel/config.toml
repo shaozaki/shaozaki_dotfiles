@@ -1,0 +1,33 @@
+# ==============================================================================
+# Konfigurasi Utama Umbriel
+#
+# File ini berfungsi sebagai titik masuk (entry point) yang memuat pecahan
+# konfigurasi dari folder `cfg/`.
+# Sebagian besar perubahan otomatis aktif saat file disimpan.
+# Periksa validitas konfigurasi dengan perintah: `umbriel config validate`
+#
+# Dokumentasi lengkap: https://docs.noctalia.dev/umbriel/
+# ==============================================================================
+
+# Memuat file konfigurasi terpisah secara berurutan.
+# Nilai di `config.toml` ini (jika ada) akan diterapkan paling akhir.
+# Referensi: https://docs.noctalia.dev/umbriel/configuration/#include
+[include]
+files = [
+  "cfg/general.toml",
+  "cfg/outputs.toml",
+  "cfg/appearance.toml",
+  "cfg/input.toml",
+  "cfg/keybinds.toml",
+  "cfg/layout.toml",
+  "cfg/rules.toml",
+  "cfg/overview.toml",
+]
+
+# File tambahan yang bersifat opsional (tidak error jika file belum ada).
+# Cocok untuk pengaturan khusus mesin/perangkat tertentu, misalnya `cfg/local.toml`.
+[include.optional]
+files = [
+  "cfg/local.toml",
+  "noctalia.toml",
+]

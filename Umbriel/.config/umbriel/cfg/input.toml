@@ -1,0 +1,29 @@
+# ==============================================================================
+# Pengaturan Perangkat Input (Keyboard, Mouse/Fokus, Touch)
+# Referensi: https://docs.noctalia.dev/umbriel/input/
+
+# Aktifkan NumLock otomatis untuk keyboard fisik pertama; perangkat lain mengikuti status kunci saat ini.
+[input.keyboard]
+numlock_toggle = true
+
+# Pengaturan touchpad (tap untuk klik, matikan saat mengetik, dan natural scroll).
+[input.touchpad]
+tap = true
+disable_while_typing = true
+natural_scroll = true
+
+# Tema, ukuran, dan perilaku sembunyi kursor saat mengetik.
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
+hide_when_typing = true
+
+# Pengaturan fokus mengikuti kursor mouse (opsional).
+# [input.focus]
+# follows_mouse = "sloppy"      # Pilihan: "off", "sloppy" (fokus berpindah saat mouse lewat), atau "always"
+# hover_raises = false          # Jika false, mengarahkan mouse hanya memindahkan fokus tanpa mengangkat jendela ke depan
+
+# Batasi input layar sentuh (touchscreen) hanya ke satu monitor tertentu (opsional).
+# [input.touch]
+# enabled = true
+# map_to_output = "eDP-1"
