@@ -25,9 +25,14 @@ files = [
 ]
 
 # File tambahan yang bersifat opsional (tidak error jika file belum ada).
-# Cocok untuk pengaturan khusus mesin/perangkat tertentu, misalnya `cfg/local.toml`.
+# Catatan: Saat `[drm]` aktif, semua file di daftar include harus ada;
+# jadi di sini hanya menyertakan `noctalia.toml` yang sudah dibuat oleh Noctalia.
 [include.optional]
 files = [
-  "cfg/local.toml",
   "noctalia.toml",
 ]
+
+# Nilai di `config.toml` diterapkan paling akhir (menimpa `cfg/*` maupun `noctalia.toml`).
+# Membuat latar kartu workspace di Overview transparan agar wallpaper Noctalia di belakangnya terlihat.
+[colors.overview]
+workspace_background = "#00000000"

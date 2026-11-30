@@ -6,9 +6,9 @@
 
 # ------------------------------------------------------------------------------
 # Aturan Jendela Aktif
-# Aktifkan blur pada semua jendela dengan latar wallpaper blur yang di-cache.
-# Tambahkan `blur_optimized = false` jika ingin jendela di belakangnya ikut ter-blur secara live (lebih berat di GPU).
+# Batasi blur hanya pada terminal (kitty) agar aplikasi GUI berat seperti browser tidak ikut memicu render blur.
 [[window_rule]]
+match.app_id = "^kitty$"
 blur = true
 
 # Buat jendela pengaturan Noctalia mengambang (floating) dengan ukuran tetap.

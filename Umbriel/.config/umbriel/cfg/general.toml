@@ -7,15 +7,6 @@
 # Noctalia diaktifkan di sini sebagai desktop shell utama. Tambahkan "kitty" jika perlu.
 autostart = ["noctalia"]
 
-# Variabel lingkungan (environment) yang diteruskan ke aplikasi yang dijalankan Umbriel.
-[environment]
-TERMINAL = "kitty"
-QT_QPA_PLATFORM = "wayland;xcb"
-QT_QPA_PLATFORMTHEME = "qt6ct"
-_JAVA_AWT_WM_NONREPARENTING = "1"
-EDITOR = "nvim"
-VISUAL = "nvim"
-
 # Dukungan XWayland aktif secara default. Matikan jika tidak membutuhkan aplikasi X11.
 # xwayland = false
 
@@ -31,11 +22,28 @@ VISUAL = "nvim"
 
 # Untuk GPU NVIDIA tanpa explicit sync, secara default Umbriel menunggu render GPU.
 # Matikan workaround ini jika menyebabkan patah-patah (stutter) atau frame drop.
-# nvidia_sync_workaround = false
+nvidia_sync_workaround = false
 
 # Dialog modal akan menempel dan mengikuti jendela induknya.
 # Matikan untuk memperlakukannya seperti jendela biasa.
 # attach_modal_dialogs = false
+
+# Variabel lingkungan (environment) yang diteruskan ke aplikasi yang dijalankan Umbriel.
+[environment]
+TERMINAL = "kitty"
+QT_QPA_PLATFORM = "wayland;xcb"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+_JAVA_AWT_WM_NONREPARENTING = "1"
+EDITOR = "nvim"
+VISUAL = "nvim"
+
+# ==============================================================================
+# Pemilihan GPU / DRM (Khusus Laptop Hybrid GPU)
+# Abaikan GPU NVIDIA (0000:01:00.0) agar Umbriel berjalan murni di iGPU Intel (0000:00:02.0)
+# yang menangani eDP-1, HDMI-A-1, HDMI-A-2, dan DP-1.
+# Catatan: port DP-2 ada di NVIDIA; perubahan [drm] membutuhkan restart sesi Umbriel.
+[drm]
+ignored_pci_addresses = ["0000:01:00.0"]
 
 # ==============================================================================
 # Event Tutup/Buka Layar Laptop (Lid Events)

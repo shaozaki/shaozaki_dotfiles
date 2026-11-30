@@ -3,6 +3,11 @@
 # Referensi Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/
 # Referensi Animasi: https://docs.noctalia.dev/umbriel/animation/
 
+# Tampilan Overview minimalis dan ringan (tanpa wallpaper di kartu workspace & tanpa blur backdrop).
+[overview]
+workspace_wallpaper = false
+background_blur = false
+
 # Arahkan kursor ke pojok kiri atas selama 500 ms untuk membuka tampilan Overview.
 [hot_corners.top_left]
 enabled = true
@@ -10,19 +15,34 @@ delay_ms = 500
 action = "overview-open"
 
 # ------------------------------------------------------------------------------
-# Pengaturan Animasi (Opsional)
+# Pengaturan Animasi (Mode Minimal agar Ringan di Aplikasi GUI)
+
+[animation]
+curve = "easeout"
+duration_ms = 120
+
+# Pakai fade singkat saat membuka/menutup jendela (lebih ringan dari efek skala popin).
+[animation.windows_in]
+style = "fade"
+curve = "easeout"
+duration_ms = 100
+
+[animation.windows_out]
+style = "fade"
+curve = "easeout"
+duration_ms = 100
+
+# Matikan animasi resize dan tunggu aplikasi selesai menggambar ulang (maks. 150 ms)
+# agar aplikasi berat seperti browser tidak terlihat patah-patah atau melar.
+[animation.windows_resize]
+enabled = false
+wait_for_redraw = true
 
 # Transisi pudar (fade) pada opasitas dan blur jendela saat fokus berpindah.
 # [animation.windows_opacity]
 # enabled = true
 # curve = "spring:1,900"
 # duration_ms = 250             # Berlaku untuk kurva non-spring; kurva spring menghitung durasinya sendiri
-
-# Saat animasi ukuran jendela dimatikan, tunggu jendela selesai menggambar ulang (maks. 150 ms)
-# sebelum berpindah ke ukuran baru agar gambar lama tidak terlihat melar.
-# [animation.windows_resize]
-# enabled = false
-# wait_for_redraw = true
 
 # Efek transisi workspace (memerlukan include file `effects/animation/workspace_wipe/effect.toml`).
 # [animation.workspaces]
