@@ -24,7 +24,7 @@ extent_presets = [0.333, 0.5, 0.7]
 # Jendela baru di layout scrolling otomatis memakai setengah lebar layar.
 # Tanpa ini, ukuran awal ditentukan oleh masing-masing aplikasi.
 default_extent_fraction = 0.5
-
+center_underfull_strip = false
 # Otomatis memusatkan jendela yang dipilih dari tampilan Overview.
  center_on_overview_select = true
 

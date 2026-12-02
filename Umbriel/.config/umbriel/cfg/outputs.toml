@@ -7,7 +7,6 @@
 [output.eDP-1]
 scale = 1.0
 vrr = "fullscreen"                # Variable Refresh Rate aktif saat fullscreen ("disabled", "always", "fullscreen")
-
 [output.HDMI-A-1]
 scale = 1.0
 vrr = "fullscreen"

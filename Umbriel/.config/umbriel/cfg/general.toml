@@ -6,7 +6,7 @@
 # Jalankan aplikasi otomatis saat Umbriel pertama kali dimulai (tidak diulang saat config reload).
 # Noctalia diaktifkan di sini sebagai desktop shell utama. Tambahkan "kitty" jika perlu.
 autostart = ["noctalia"]
-
+show_cheatsheet = false
 # Dukungan XWayland aktif secara default. Matikan jika tidak membutuhkan aplikasi X11.
 # xwayland = false
 

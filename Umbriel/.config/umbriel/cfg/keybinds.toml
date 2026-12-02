@@ -45,27 +45,33 @@
 "Mod+Shift+P" = "dpms-off"
 
 # ------------------------------------------------------------------------------
-# Audio & Kecerahan Layar (Tombol Khusus)
+# Audio & Kecerahan Layar / Keyboard (Tombol Khusus)
 # Tetap aktif meski layar sedang terkunci.
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86KbdBrightnessUp" = { action = "spawn noctalia msg keyboard-backlight-up", allow_when_locked = true }
+"XF86KbdBrightnessDown" = { action = "spawn noctalia msg keyboard-backlight-down", allow_when_locked = true }
+"XF86KbdLightOnOff" = { action = "spawn noctalia msg keyboard-backlight-toggle", allow_when_locked = true, repeat = false }
 
 # ------------------------------------------------------------------------------
-# Audio & Kecerahan Layar (Alternatif Keyboard 60% - Gaya Vim)
-"Ctrl+Alt+K" = "spawn noctalia msg volume-up"
-"Ctrl+Alt+J" = "spawn noctalia msg volume-down"
-"Ctrl+Alt+M" = "spawn noctalia msg volume-mute"
-"Ctrl+Alt+L" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
-"Ctrl+Alt+H" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+# Audio & Kecerahan Layar (Alternatif Keyboard Ringkas 55%/60% - Pakai Mod)
+"Mod+Alt+Equal" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"Mod+Alt+Minus" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"Mod+Alt+M" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"Mod+Alt+Period" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"Mod+Alt+Comma" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 # ------------------------------------------------------------------------------
 # Kontrol Media (Noctalia IPC)
-"Ctrl+Alt+Backslash" = "spawn noctalia msg media toggle"
-"Ctrl+Alt+BracketLeft" = "spawn noctalia msg media previous"
-"Ctrl+Alt+BracketRight" = "spawn noctalia msg media next"
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"Mod+Alt+Backslash" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"Mod+Alt+BracketLeft" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"Mod+Alt+BracketRight" = { action = "spawn noctalia msg media next", allow_when_locked = true }
 
 # ------------------------------------------------------------------------------
 # Tangkapan Layar / Screenshot (via Noctalia IPC)
@@ -200,6 +206,12 @@
 "Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
 
 # ------------------------------------------------------------------------------
+# Scratchpad (Jendela Tersembunyi Global)
+"Mod+M" = "scratchpad-toggle"
+"Mod+Shift+M" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Ctrl+M" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next"
+
+# ------------------------------------------------------------------------------
 # Opsional Bawaan Umbriel (Jika Ingin Dipakai Nanti)
 # "Mod+Alt+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-# "Mod+Tab" = "scratchpad-focus-next"

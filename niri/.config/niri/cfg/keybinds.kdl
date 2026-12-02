@@ -37,18 +37,24 @@ binds {
     XF86AudioMute allow-when-locked=true{ spawn "noctalia" "msg" "volume-mute"; }
     XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
+    XF86KbdBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "keyboard-backlight-up"; }
+    XF86KbdBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "keyboard-backlight-down"; }
+    XF86KbdLightOnOff allow-when-locked=true repeat=false { spawn "noctalia" "msg" "keyboard-backlight-toggle"; }
 
-    // Audio & Brightness (60% Keyboard Alternatives - Vim Style)
-    Ctrl+Alt+K { spawn "noctalia" "msg" "volume-up"; }
-    Ctrl+Alt+J { spawn "noctalia" "msg" "volume-down"; }
-    Ctrl+Alt+M { spawn "noctalia" "msg" "volume-mute"; }
-    Ctrl+Alt+L allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
-    Ctrl+Alt+H allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
+    // Audio & Brightness (55%/60% Keyboard Alternatives - with Mod)
+    Mod+Alt+Equal allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
+    Mod+Alt+Minus allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
+    Mod+Alt+M allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
+    Mod+Alt+Period allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+    Mod+Alt+Comma allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
 
     // Media Controls (Noctalia IPC)
-    Ctrl+Alt+Backslash { spawn "noctalia" "msg" "media" "toggle"; }
-    Ctrl+Alt+BracketLeft { spawn "noctalia" "msg" "media" "previous"; }
-    Ctrl+Alt+BracketRight { spawn "noctalia" "msg" "media" "next"; }
+    XF86AudioPlay allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
+    XF86AudioPrev allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
+    XF86AudioNext allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
+    Mod+Alt+Backslash allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
+    Mod+Alt+BracketLeft allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
+    Mod+Alt+BracketRight allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
 
     // Screenshots
     Mod+Shift+S { screenshot; }
@@ -74,7 +80,7 @@ binds {
     //Application
     Super+T { spawn "kitty"; }
     Super+B { spawn "zen-browser"; }
-    Mod+E {spawn "nautilus";}
+    Mod+E {spawn "luciole";}
 
     // Floating Windows (Updated)
     Mod+V { toggle-window-floating; }
