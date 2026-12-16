@@ -2,12 +2,12 @@
 export EDITOR='nvim'
 export VISUAL='nvim'
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
-export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always {}' --bind 'ctrl-/:change-preview-window(down|hidden|)'"
+export FZF_CTRL_T_OPTS="--preview 'fzf-preview {}' --bind 'ctrl-/:change-preview-window(down|hidden|)'"
 export SPICETIFY_INSTALL="$HOME/.spicetify"
 export PATH="$SPICETIFY_INSTALL:$PATH"
 
 # Added by Antigravity CLI installer
-export PATH="/home/shaozaki/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # HISTORY
 HISTFILE=~/.histfile
@@ -23,7 +23,7 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
 zstyle ':completion:*:*:cd:*:*' fzf-preview 'ls -1 -a --color=always $realpath'
-zstyle ':completion:*:*:*:*:*' fzf-preview 'bat -n --color=always $realpath'
+zstyle ':completion:*:*:*:*:*' fzf-preview 'fzf-preview $realpath'
 zstyle ':completion:*:*:z:*' fzf-preview 'ls -1 -a --color=always $realpath'
 
 # ZINIT CORE
@@ -55,6 +55,9 @@ zinit light-mode for \
 # PROMPT THEME & ZOXIDE
 eval "$(oh-my-posh init zsh --config ~/.config/omp/theme.json)"
 eval "$(zoxide init zsh)"
+#eval "$(direnv hook zsh)"
+
+eval "$(mise activate)"
 
 # TURBO PLUGINS & SNIPPETS (wait lucid)
 # 1. Completions & OMZ snippets
@@ -85,7 +88,7 @@ function _zinit_compinit() {
 
 zinit wait"0b" lucid light-mode for \
     atinit"_zinit_compinit" \
-    atload"[[ -f /home/shaozaki/.dart-cli-completion/zsh-config.zsh ]] && . /home/shaozaki/.dart-cli-completion/zsh-config.zsh || true" \
+    atload"[[ -f $HOME/.dart-cli-completion/zsh-config.zsh ]] && . $HOME/.dart-cli-completion/zsh-config.zsh || true" \
         aloxaf/fzf-tab \
         hlissner/zsh-autopair
 

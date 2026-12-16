@@ -6,14 +6,14 @@
 
 [output.eDP-1]
 scale = 1.0
-vrr = "fullscreen"                # Variable Refresh Rate aktif saat fullscreen ("disabled", "always", "fullscreen")
+# vrr = "fullscreen"                # Variable Refresh Rate aktif saat fullscreen ("disabled", "always", "fullscreen")
 [output.HDMI-A-1]
 scale = 1.0
-vrr = "fullscreen"
+# vrr = "fullscreen"
 
 [output.HDMI-A-2]
 scale = 1.0
-vrr = "fullscreen"
+# vrr = "fullscreen"
 
 # [output.DP-1]
 # mode = "2560x1440@144"          # Resolusi dan refresh rate
